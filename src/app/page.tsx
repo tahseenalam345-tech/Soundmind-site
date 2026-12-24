@@ -1,5 +1,6 @@
 import { Download, FolderOpen, Headphones, Infinity as InfinityIcon, ListMusic, Search, Sparkles } from "lucide-react";
-import PhoneMockup from "@/components/PhoneMockup";
+import Image from "next/image";
+import MusicBackground from "@/components/MusicBackground";
 
 const FEATURES = [
   { icon: Sparkles, title: "For You, Personalised", text: "Your feed learns from every play, skip and search — gently. One song never takes over your home, and no single singer floods your queue." },
@@ -13,11 +14,7 @@ const FEATURES = [
 function Logo() {
   return (
     <a href="#" className="flex items-center gap-2.5 text-xl font-extrabold tracking-tight">
-      <span className="flex h-10 w-10 items-center justify-center gap-[3px] rounded-xl bg-gradient-to-br from-accent to-accent-2 shadow-[0_8px_24px_rgba(109,93,252,0.45)]" aria-hidden>
-        {[10, 20, 14, 7].map((h, i) => (
-          <i key={i} className="block w-[3.5px] rounded bg-white" style={{ height: h }} />
-        ))}
-      </span>
+      <Image src="https://res.cloudinary.com/duo55lhwh/image/upload/v1798133355/soundmind-site/ppifit6q1ce7wcqr1bkg.png" alt="SoundMind AI logo" width={44} height={44} className="logo-glow h-11 w-11 rounded-[13px] shadow-[0_8px_28px_rgba(0,140,255,0.5)]" priority />
       Sound<span className="bg-gradient-to-r from-accent-2 to-cyan-glow bg-clip-text text-transparent">Mind</span>&nbsp;AI
     </a>
   );
@@ -31,7 +28,7 @@ const btnGhost =
 export default function Home() {
   return (
     <div className="relative min-h-screen overflow-x-hidden">
-      <div aria-hidden className="pointer-events-none fixed inset-0 bg-[radial-gradient(900px_500px_at_85%_-5%,rgba(109,93,252,0.28),transparent_60%),radial-gradient(700px_450px_at_-10%_30%,rgba(0,210,255,0.10),transparent_60%),radial-gradient(800px_500px_at_50%_110%,rgba(167,139,250,0.16),transparent_60%)]" />
+      <MusicBackground />
       <div className="relative z-10 mx-auto max-w-[1180px] px-5">
         <nav className="flex items-center justify-between py-4">
           <Logo />
@@ -76,7 +73,17 @@ export default function Home() {
               ))}
             </div>
           </div>
-          <PhoneMockup />
+          <div className="phone-float relative mx-auto w-[min(320px,82vw)]">
+            <div aria-hidden className="absolute -inset-8 rounded-full bg-accent/30 blur-[70px]" />
+            <div className="relative overflow-hidden rounded-[42px] border border-white/15 bg-black shadow-[0_40px_90px_rgba(0,0,0,0.65)]">
+              <Image src="https://res.cloudinary.com/duo55lhwh/image/upload/v1798133355/soundmind-site/w9vow7g5ugt6xscqsjoq.jpg" alt="SoundMind AI app — Online tab with trending mixes" width={540} height={1100} className="h-auto w-full" priority />
+            </div>
+            <div className="absolute -left-4 bottom-16 flex items-center gap-2.5 rounded-2xl border border-white/10 bg-[#14102B]/90 py-2 pl-2 pr-4 shadow-xl backdrop-blur">
+              <Image src="https://res.cloudinary.com/duo55lhwh/image/upload/v1798133355/soundmind-site/ppifit6q1ce7wcqr1bkg.png" alt="" width={36} height={36} className="h-9 w-9 rounded-[10px]" />
+              <span className="text-left text-xs leading-tight"><b className="block text-sm">Now Playing</b>Afreen Afreen</span>
+              <span className="ml-1 flex items-end gap-[3px]" aria-hidden>{[10,18,13,7].map((h,i)=>(<i key={i} className="eq-bar block w-[3px] rounded bg-cyan-glow" style={{height:h,animationDelay:`${i*0.15}s`}} />))}</span>
+            </div>
+          </div>
         </header>
 
         <section id="features" className="py-14">
@@ -112,29 +119,18 @@ export default function Home() {
           <p className="mx-auto mb-11 max-w-[620px] text-center text-muted">
             A deep purple interface with a floating mini player, clean list rows and artwork everywhere — premium on every screen size.
           </p>
-          <div className="grid gap-5 md:grid-cols-3">
+          <div className="grid gap-6 sm:grid-cols-3">
             {[
-              { title: "Home Feed", text: "Trending, mixes and singles arranged around your taste, with infinite scroll.", mock: [["Trending Mix", "For you", "from-[#00D2FF] to-[#6D5DFC]"], ["Fresh Singles", "New this week", "from-[#2DD4BF] to-[#3898FF]"]] },
-              { title: "Search", text: "Tap the box for recents and suggestions, then scroll through endless results.", mock: [["Kaifi Khalil", "Artist", "from-[#6D5DFC] to-[#E85D75]"], ["Kahani Suno", "Kaifi Khalil", "from-[#F5B84C] to-[#E85D75]"]] },
-              { title: "Smart Queue", text: "Up next is always a mix — different artists, no repeated versions.", mock: [["Chaap Tilak", "Abida Parveen", "from-[#6D5DFC] to-[#E85D75]"], ["Tum Hi Ho", "Arijit Singh", "from-[#00D2FF] to-[#6D5DFC]"], ["Kahani Suno", "Kaifi Khalil", "from-[#2DD4BF] to-[#3898FF]"]] },
+              { title: "Home Feed", text: "For You, trending and curated mixes arranged around your taste.", img: "https://res.cloudinary.com/duo55lhwh/image/upload/v1798133356/soundmind-site/pzicp8xye9kab39wwkfc.jpg", alt: "SoundMind AI home feed" },
+              { title: "Search", text: "Recents and suggestions on tap, then endless scrolling results.", img: "https://res.cloudinary.com/duo55lhwh/image/upload/v1798133358/soundmind-site/kqa5cxtjch4qqrea6hpr.jpg", alt: "SoundMind AI search screen" },
+              { title: "Smart Queue", text: "Up next is always a mix — different artists, no repeated versions.", img: "https://res.cloudinary.com/duo55lhwh/image/upload/v1798133359/soundmind-site/metofyn82wlo7y9jnotv.jpg", alt: "SoundMind AI queue screen" },
             ].map((shot) => (
-              <article key={shot.title} className="flex min-h-[320px] flex-col rounded-[30px] border border-accent-2/15 bg-gradient-to-b from-[#1E1030] to-surface p-6">
-                <h3 className="mb-1.5 text-lg font-bold">{shot.title}</h3>
-                <p className="mb-5 text-sm text-muted">{shot.text}</p>
-                <div className="mt-auto rounded-[20px] border border-white/[0.07] bg-white/[0.04] p-4">
-                  {shot.title === "Search" && (
-                    <div className="mb-3 rounded-full bg-white/[0.07] px-4 py-2.5 text-sm text-muted">Songs, artists, albums…</div>
-                  )}
-                  {shot.mock.map(([t, s, art]) => (
-                    <div key={t} className="flex items-center gap-2.5 py-1.5">
-                      <div className={`h-[34px] w-[34px] flex-none rounded-[9px] bg-gradient-to-br ${art}`} />
-                      <div className="text-sm">
-                        {t}
-                        <span className="block text-xs text-muted">{s}</span>
-                      </div>
-                    </div>
-                  ))}
+              <article key={shot.title} className="group rounded-[30px] border border-accent-2/15 bg-white/[0.03] p-5 backdrop-blur transition hover:-translate-y-1.5 hover:border-accent-2/45">
+                <div className="mx-auto w-[min(230px,70vw)] overflow-hidden rounded-[30px] border border-white/12 bg-black shadow-[0_24px_55px_rgba(0,0,0,0.55)] transition duration-500 group-hover:scale-[1.03]">
+                  <Image src={shot.img} alt={shot.alt} width={540} height={1100} className="h-auto w-full" />
                 </div>
+                <h3 className="mb-1.5 mt-5 text-center text-lg font-bold">{shot.title}</h3>
+                <p className="text-center text-sm text-muted">{shot.text}</p>
               </article>
             ))}
           </div>
@@ -142,6 +138,7 @@ export default function Home() {
 
         <section id="download" className="py-14">
           <div className="relative overflow-hidden rounded-[34px] border border-accent-2/35 bg-gradient-to-br from-accent/[0.22] to-cyan-glow/[0.08] px-6 py-14 text-center">
+            <Image src="https://res.cloudinary.com/duo55lhwh/image/upload/v1798133355/soundmind-site/ppifit6q1ce7wcqr1bkg.png" alt="SoundMind AI logo" width={84} height={84} className="logo-glow mx-auto mb-5 h-[84px] w-[84px] rounded-[24px] shadow-[0_18px_45px_rgba(0,140,255,0.45)]" />
             <h2 className="text-[clamp(1.9rem,4.4vw,2.8rem)] font-black tracking-tight">Get SoundMind AI</h2>
             <p className="mx-auto mb-8 mt-3 max-w-[560px] text-muted">
               Download the Android APK and start listening in under a minute. The download link is being prepared for the first public release — check back here soon.
