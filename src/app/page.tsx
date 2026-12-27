@@ -5,7 +5,7 @@ import MusicBackground from "@/components/MusicBackground";
 const FEATURES = [
   {
     icon: Sparkles, title: "For You, Personalised",
-    text: "Your feed learns from every play, skip and search — gently. One song never takes over your home, and no single singer floods your queue.",
+    text: "Feed learns your taste — one song never takes over.",
     span: "sm:col-span-2 lg:col-span-3", large: true,
     tint: "bg-[linear-gradient(135deg,rgba(109,93,252,0.22),rgba(255,255,255,0.035)_48%,rgba(0,210,255,0.10))]",
     glow: "bg-accent/35", accent: "text-accent-2",
@@ -13,7 +13,7 @@ const FEATURES = [
   },
   {
     icon: InfinityIcon, title: "Endless Streaming",
-    text: "For You, Online and Search all scroll forever. Keep going and the music keeps coming, just like the feeds you already love.",
+    text: "For You, Online and Search scroll forever.",
     span: "sm:col-span-2 lg:col-span-3", large: true,
     tint: "bg-[linear-gradient(135deg,rgba(0,210,255,0.14),rgba(255,255,255,0.035)_48%,rgba(167,139,250,0.16))]",
     glow: "bg-cyan-glow/25", accent: "text-cyan-glow",
@@ -21,7 +21,7 @@ const FEATURES = [
   },
   {
     icon: ListMusic, title: "Smart Queue, Non-Stop",
-    text: "Auto-next keeps songs ready ahead, mixes artists and removes duplicate versions of the same song — buds in, music never stops.",
+    text: "Auto-next ready ahead, artists mixed, no repeats.",
     span: "lg:col-span-2", large: false,
     tint: "bg-[linear-gradient(150deg,rgba(236,72,153,0.16),rgba(255,255,255,0.03)_52%,rgba(109,93,252,0.14))]",
     glow: "bg-pink-500/25", accent: "text-pink-300",
@@ -29,7 +29,7 @@ const FEATURES = [
   },
   {
     icon: FolderOpen, title: "Offline Library",
-    text: "Grant audio access once and your local music is scanned silently in the background. No hang, no rescanning every time you open the app.",
+    text: "Local music scanned silently. No hang, no rescans.",
     span: "lg:col-span-2", large: false,
     tint: "bg-[linear-gradient(150deg,rgba(167,139,250,0.18),rgba(255,255,255,0.03)_52%,rgba(0,210,255,0.08))]",
     glow: "bg-accent-2/30", accent: "text-accent-2",
@@ -37,7 +37,7 @@ const FEATURES = [
   },
   {
     icon: Search, title: "Search That Flows",
-    text: "Recent searches and suggestions appear the moment you tap the search box, and results keep loading as you scroll — songs, artists and albums.",
+    text: "Recent searches on tap, results load as you scroll.",
     span: "lg:col-span-2", large: false,
     tint: "bg-[linear-gradient(150deg,rgba(0,210,255,0.13),rgba(255,255,255,0.03)_52%,rgba(109,93,252,0.15))]",
     glow: "bg-cyan-glow/25", accent: "text-cyan-glow",
@@ -45,7 +45,7 @@ const FEATURES = [
   },
   {
     icon: Headphones, title: "50+ Song Radio Mixes",
-    text: "Curated Mixes are real radio queues of 50+ related songs, seeded by your taste and category — press play and the mix keeps going.",
+    text: "Real radio queues of 50+ songs from your taste.",
     span: "sm:col-span-2 lg:col-span-6", large: true,
     tint: "bg-[linear-gradient(120deg,rgba(109,93,252,0.20),rgba(255,255,255,0.035)_45%,rgba(236,72,153,0.14))]",
     glow: "bg-pink-500/25", accent: "text-pink-300",
@@ -129,35 +129,29 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="features" className="py-8 sm:py-14">
-          <p className="text-center text-sm font-extrabold uppercase tracking-[0.12em] text-accent-2">Why SoundMind</p>
-          <h2 className="my-2 text-center text-[clamp(1.55rem,7vw,2.8rem)] sm:my-3 font-black tracking-tight">
-            Built around the way
-            <br />
-            you actually listen
+        <section id="features" className="pb-6 pt-2 sm:pb-10 sm:pt-4">
+          <h2 className="mb-4 text-center text-[clamp(2.1rem,9vw,3.6rem)] font-black italic leading-none tracking-tighter sm:mb-7">
+            Why <span className="bg-gradient-to-r from-accent-2 via-[#C084FC] to-cyan-glow bg-clip-text text-transparent">SoundMind</span>
           </h2>
-          <p className="mx-auto mb-6 max-w-[620px] text-center text-sm leading-6 text-muted sm:mb-11 sm:text-base">
-            No endless scrolling through music you never asked for. SoundMind starts with what Pakistan listens to, then quietly personalises itself around your taste.
-          </p>
-          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-6">
+          <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5 lg:grid-cols-6">
             {FEATURES.map(({ icon: Icon, title, text, span, large, tint, glow, accent, border }, i) => (
               <article
                 key={title}
-                className={`group relative flex flex-col overflow-hidden rounded-[18px] border shadow-[0_24px_60px sm:rounded-[24px]_rgba(0,0,0,0.35)] backdrop-blur transition duration-300 hover:-translate-y-1.5 ${span} ${tint} ${border} ${large ? "p-3.5 sm:p-7" : "p-3.5 sm:p-6"}`}
+                className={`group relative flex flex-col overflow-hidden rounded-[16px] border shadow-[0_18px_45px_rgba(0,0,0,0.35)] sm:rounded-[20px] backdrop-blur transition duration-300 hover:-translate-y-1.5 ${span} ${tint} ${border} ${large ? "p-3 sm:p-5" : "p-3 sm:p-4"}`}
               >
                 <div aria-hidden className={`pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full blur-[70px] ${glow}`} />
                 <div className="relative flex items-start justify-between gap-4">
                   <div className="flex items-center gap-3.5">
-                    <div className={`flex shrink-0 items-center justify-center rounded-xl bg-white/[0.94] sm:rounded-2xl shadow-[0_10px_26px_rgba(0,0,0,0.35)] ${large ? "h-8 w-8 sm:h-11 sm:w-11" : "h-8 w-8 sm:h-10 sm:w-10"} ${accent}`}>
-                      <Icon className={large ? "h-5 w-5" : "h-[18px] w-[18px]"} />
+                    <div className={`flex shrink-0 items-center justify-center rounded-xl bg-white/[0.94] sm:rounded-2xl shadow-[0_10px_26px_rgba(0,0,0,0.35)] ${large ? "h-7 w-7 sm:h-10 sm:w-10" : "h-7 w-7 sm:h-9 sm:w-9"} ${accent}`}>
+                      <Icon className={large ? "h-4 w-4 sm:h-5 sm:w-5" : "h-4 w-4 sm:h-[18px] sm:w-[18px]"} />
                     </div>
                   </div>
-                  <span className={`font-black leading-none tracking-tight ${large ? "text-lg sm:text-[1.5rem]" : "text-base sm:text-[1.3rem]"} ${accent}`}>
+                  <span className={`font-black leading-none tracking-tight ${large ? "text-base sm:text-[1.3rem]" : "text-sm sm:text-[1.15rem]"} ${accent}`}>
                     {String(i + 1).padStart(2, "0")}
                   </span>
                 </div>
-                <h3 className={`relative font-extrabold tracking-tight ${large ? "mt-3 text-[0.95rem] leading-5 sm:mt-6 sm:text-2xl" : "mt-3 text-[0.95rem] leading-5 sm:mt-5 sm:text-lg"}`}>{title}</h3>
-                <p className={`relative mt-1.5 max-w-[520px] text-muted sm:mt-3 ${large ? "text-xs leading-5 sm:text-[0.95rem] sm:leading-6" : "text-xs leading-5 sm:text-sm sm:leading-6"}`}>{text}</p>
+                <h3 className={`relative font-extrabold tracking-tight ${large ? "mt-2.5 text-sm leading-5 sm:mt-4 sm:text-xl" : "mt-2.5 text-sm leading-5 sm:mt-4 sm:text-base"}`}>{title}</h3>
+                <p className={`relative mt-1 max-w-[520px] text-muted sm:mt-2 ${large ? "text-[0.72rem] leading-4 sm:text-sm sm:leading-5" : "text-[0.72rem] leading-4 sm:text-[0.82rem] sm:leading-5"}`}>{text}</p>
               </article>
             ))}
           </div>
