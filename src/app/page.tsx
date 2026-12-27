@@ -1,14 +1,56 @@
-import { Download, FolderOpen, Headphones, Infinity as InfinityIcon, ListMusic, Search, Sparkles } from "lucide-react";
+import { ArrowRight, Download, FolderOpen, Headphones, Infinity as InfinityIcon, ListMusic, Search, Sparkles } from "lucide-react";
 import Image from "next/image";
 import MusicBackground from "@/components/MusicBackground";
 
 const FEATURES = [
-  { icon: Sparkles, title: "For You, Personalised", text: "Your feed learns from every play, skip and search — gently. One song never takes over your home, and no single singer floods your queue." },
-  { icon: InfinityIcon, title: "Endless Streaming", text: "For You, Online and Search all scroll forever. Keep going and the music keeps coming, just like the feeds you already love." },
-  { icon: ListMusic, title: "Smart Queue, Non-Stop", text: "Auto-next keeps songs ready ahead, mixes artists and removes duplicate versions of the same song — buds in, music never stops." },
-  { icon: FolderOpen, title: "Offline Library", text: "Grant audio access once and your local music is scanned silently in the background. No hang, no rescanning every time you open the app." },
-  { icon: Search, title: "Search That Flows", text: "Recent searches and suggestions appear the moment you tap the search box, and results keep loading as you scroll — songs, artists and albums." },
-  { icon: Headphones, title: "50+ Song Radio Mixes", text: "Curated Mixes are real radio queues of 50+ related songs, seeded by your taste and category — press play and the mix keeps going." },
+  {
+    icon: Sparkles, badge: "Core Feature", title: "For You, Personalised",
+    text: "Your feed learns from every play, skip and search — gently. One song never takes over your home, and no single singer floods your queue.",
+    span: "sm:col-span-2 lg:col-span-3", large: true,
+    tint: "bg-[linear-gradient(135deg,rgba(109,93,252,0.22),rgba(255,255,255,0.035)_48%,rgba(0,210,255,0.10))]",
+    glow: "bg-accent/35", accent: "text-accent-2", badgeCls: "border-accent-2/30 bg-accent/[0.16] text-accent-2",
+    border: "border-accent-2/20 hover:border-accent-2/55",
+  },
+  {
+    icon: InfinityIcon, badge: "Core Feature", title: "Endless Streaming",
+    text: "For You, Online and Search all scroll forever. Keep going and the music keeps coming, just like the feeds you already love.",
+    span: "sm:col-span-2 lg:col-span-3", large: true,
+    tint: "bg-[linear-gradient(135deg,rgba(0,210,255,0.14),rgba(255,255,255,0.035)_48%,rgba(167,139,250,0.16))]",
+    glow: "bg-cyan-glow/25", accent: "text-cyan-glow", badgeCls: "border-cyan-glow/30 bg-cyan-glow/[0.12] text-cyan-glow",
+    border: "border-cyan-glow/20 hover:border-cyan-glow/50",
+  },
+  {
+    icon: ListMusic, badge: "Smart Queue", title: "Smart Queue, Non-Stop",
+    text: "Auto-next keeps songs ready ahead, mixes artists and removes duplicate versions of the same song — buds in, music never stops.",
+    span: "lg:col-span-2", large: false,
+    tint: "bg-[linear-gradient(150deg,rgba(236,72,153,0.16),rgba(255,255,255,0.03)_52%,rgba(109,93,252,0.14))]",
+    glow: "bg-pink-500/25", accent: "text-pink-300", badgeCls: "border-pink-300/30 bg-pink-500/[0.13] text-pink-300",
+    border: "border-pink-300/20 hover:border-pink-300/50",
+  },
+  {
+    icon: FolderOpen, badge: "Your Library", title: "Offline Library",
+    text: "Grant audio access once and your local music is scanned silently in the background. No hang, no rescanning every time you open the app.",
+    span: "lg:col-span-2", large: false,
+    tint: "bg-[linear-gradient(150deg,rgba(167,139,250,0.18),rgba(255,255,255,0.03)_52%,rgba(0,210,255,0.08))]",
+    glow: "bg-accent-2/30", accent: "text-accent-2", badgeCls: "border-accent-2/30 bg-accent/[0.16] text-accent-2",
+    border: "border-accent-2/20 hover:border-accent-2/55",
+  },
+  {
+    icon: Search, badge: "Discovery", title: "Search That Flows",
+    text: "Recent searches and suggestions appear the moment you tap the search box, and results keep loading as you scroll — songs, artists and albums.",
+    span: "lg:col-span-2", large: false,
+    tint: "bg-[linear-gradient(150deg,rgba(0,210,255,0.13),rgba(255,255,255,0.03)_52%,rgba(109,93,252,0.15))]",
+    glow: "bg-cyan-glow/25", accent: "text-cyan-glow", badgeCls: "border-cyan-glow/30 bg-cyan-glow/[0.12] text-cyan-glow",
+    border: "border-cyan-glow/20 hover:border-cyan-glow/50",
+  },
+  {
+    icon: Headphones, badge: "Curated Mixes", title: "50+ Song Radio Mixes",
+    text: "Curated Mixes are real radio queues of 50+ related songs, seeded by your taste and category — press play and the mix keeps going.",
+    span: "sm:col-span-2 lg:col-span-6", large: true,
+    tint: "bg-[linear-gradient(120deg,rgba(109,93,252,0.20),rgba(255,255,255,0.035)_45%,rgba(236,72,153,0.14))]",
+    glow: "bg-pink-500/25", accent: "text-pink-300", badgeCls: "border-pink-300/30 bg-pink-500/[0.13] text-pink-300",
+    border: "border-pink-300/20 hover:border-pink-300/50",
+  },
 ];
 
 function Logo() {
@@ -91,14 +133,39 @@ export default function Home() {
           <p className="mx-auto mb-11 max-w-[620px] text-center text-muted">
             No endless scrolling through music you never asked for. SoundMind starts with what Pakistan listens to, then quietly personalises itself around your taste.
           </p>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {FEATURES.map(({ icon: Icon, title, text }) => (
-              <article key={title} className="rounded-3xl border border-accent-2/15 bg-gradient-to-b from-white/[0.045] to-white/[0.015] p-7 transition hover:-translate-y-1 hover:border-accent-2/45">
-                <div className="mb-4 flex h-[52px] w-[52px] items-center justify-center rounded-2xl border border-accent-2/15 bg-accent/[0.16] text-accent-2">
-                  <Icon className="h-6 w-6" />
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
+            {FEATURES.map(({ icon: Icon, badge, title, text, span, large, tint, glow, accent, badgeCls, border }, i) => (
+              <article
+                key={title}
+                className={`group relative flex flex-col overflow-hidden rounded-[30px] border shadow-[0_24px_60px_rgba(0,0,0,0.35)] backdrop-blur transition duration-300 hover:-translate-y-1.5 ${span} ${tint} ${border} ${large ? "p-8 sm:p-10" : "p-7 sm:p-8"}`}
+              >
+                <div aria-hidden className={`pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full blur-[70px] ${glow}`} />
+                <div className="relative flex items-start justify-between gap-4">
+                  <div className="flex items-center gap-3.5">
+                    <div className={`flex shrink-0 items-center justify-center rounded-2xl bg-white/[0.94] shadow-[0_10px_26px_rgba(0,0,0,0.35)] ${large ? "h-[54px] w-[54px]" : "h-12 w-12"} ${accent}`}>
+                      <Icon className={large ? "h-6 w-6" : "h-[22px] w-[22px]"} />
+                    </div>
+                    {large && (
+                      <span className={`rounded-full border px-3.5 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.08em] ${badgeCls}`}>
+                        {badge}
+                      </span>
+                    )}
+                  </div>
+                  <span className={`font-black leading-none tracking-tight ${large ? "text-[2rem]" : "text-[1.65rem]"} ${accent}`}>
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
                 </div>
-                <h3 className="mb-2 text-lg font-bold">{title}</h3>
-                <p className="text-[0.95rem] text-muted">{text}</p>
+                {!large && (
+                  <span className={`relative mt-6 w-fit rounded-full border px-3 py-1 text-[10px] font-extrabold uppercase tracking-[0.08em] ${badgeCls}`}>
+                    {badge}
+                  </span>
+                )}
+                <h3 className={`relative font-extrabold tracking-tight ${large ? "mt-9 text-2xl sm:text-[1.7rem]" : "mt-3.5 text-xl"}`}>{title}</h3>
+                <p className={`relative mt-3 max-w-[520px] leading-7 text-muted ${large ? "text-base" : "text-[0.95rem] leading-[1.65]"}`}>{text}</p>
+                <a href="#app" className={`relative mt-auto inline-flex w-fit items-center gap-2 pt-7 text-sm font-bold ${accent}`}>
+                  Explore feature
+                  <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1.5" />
+                </a>
               </article>
             ))}
           </div>
