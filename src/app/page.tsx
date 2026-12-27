@@ -81,41 +81,23 @@ export default function Home() {
           </div>
         </nav>
 
-        <header className="grid items-center gap-6 py-6 text-center sm:gap-11 sm:py-10 md:py-14 lg:grid-cols-[1.05fr_0.95fr] lg:text-left">
+        <header className="grid grid-cols-[1.15fr_0.85fr] items-center gap-3 py-5 text-left sm:gap-11 sm:py-10 md:py-14 lg:grid-cols-[1.05fr_0.95fr]">
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-accent-2/20 bg-accent/[0.14] px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-accent-2">
+            <span className="inline-flex items-center gap-2 rounded-full border border-accent-2/20 bg-accent/[0.14] px-2.5 py-1 text-[0.58rem] sm:px-4 sm:py-1.5 sm:text-xs font-bold uppercase tracking-wider text-accent-2">
               <i className="h-[7px] w-[7px] rounded-full bg-emerald-400 shadow-[0_0_10px_#34D399]" />
               Now playing · Personalised for you
             </span>
-            <h1 className="my-3 text-[clamp(2.15rem,10vw,4.3rem)] sm:my-5 font-black leading-[1.05] tracking-tight">
-              Music that
-              <br />
-              <span className="bg-gradient-to-r from-accent-2 to-cyan-glow bg-clip-text text-transparent">understands</span>
-              <br />
-              your mood.
-            </h1>
-            <p className="mx-auto max-w-[520px] text-[0.95rem] leading-6 sm:text-lg sm:leading-normal text-muted lg:mx-0">
+            <h1 className="my-2.5 text-[clamp(1.55rem,7.2vw,4.3rem)] sm:my-5 font-black leading-[1.08] tracking-tight">Music that <span className="bg-gradient-to-r from-accent-2 to-cyan-glow bg-clip-text text-transparent">understands</span> your mood.</h1>
+            <p className="max-w-[520px] text-[0.82rem] leading-5 sm:text-lg sm:leading-normal text-muted">
               SoundMind AI learns what you love and builds your feed around it — the latest Bollywood and Pakistani trending mix, endless online streaming, a smart queue that never repeats itself, and your offline library, all in one beautiful player.
             </p>
-            <div className="mt-5 flex flex-wrap justify-center gap-2.5 sm:mt-8 sm:gap-3.5 lg:justify-start">
+            <div className="mt-4 flex flex-wrap gap-2 sm:mt-8 sm:gap-3.5">
               <a href="#download" className={btn}><Download className="h-5 w-5" /> Download the App</a>
               <a href="#features" className={btnGhost}>Explore Features</a>
             </div>
             <p className="mt-4 text-sm text-muted">Android APK · Free to use · No account needed</p>
-            <div className="mt-6 flex flex-wrap justify-center gap-5 sm:mt-10 sm:gap-9 lg:justify-start">
-              {[
-                ["Endless", "Online streaming feed"],
-                ["Smart", "Queue & recommendations"],
-                ["Offline", "Your own library, built in"],
-              ].map(([b, s]) => (
-                <div key={b}>
-                  <b className="block text-xl sm:text-2xl tracking-tight">{b}</b>
-                  <span className="text-sm text-muted">{s}</span>
-                </div>
-              ))}
-            </div>
           </div>
-          <div className="phone-float relative mx-auto w-[min(235px,66vw)] sm:w-[min(320px,82vw)]">
+          <div className="phone-float relative ml-auto w-full max-w-[165px] sm:mx-auto sm:w-[min(320px,82vw)] sm:max-w-none">
             <div aria-hidden className="absolute -inset-8 rounded-full bg-accent/30 blur-[70px]" />
             <div className="relative overflow-hidden rounded-[30px] sm:rounded-[42px] border border-white/15 bg-black shadow-[0_40px_90px_rgba(0,0,0,0.65)]">
               <Image src="https://res.cloudinary.com/duo55lhwh/image/upload/v1798357701/soundmind-site-2026/kwrdfgpyi7bgv4t4wvwu.webp" alt="SoundMind AI app — Online tab with trending and curated mixes" width={540} height={1174} className="h-auto w-full" priority />
@@ -124,7 +106,7 @@ export default function Home() {
         </header>
 
         <section id="details" className="py-4 sm:py-8">
-          <div className="rounded-[22px] border border-white/10 bg-white/[0.04] p-4 backdrop-blur sm:rounded-[28px] sm:p-8">
+          <div className="rounded-[22px] border border-accent-2/20 bg-[linear-gradient(135deg,rgba(124,58,237,0.22),rgba(14,10,36,0.72)_55%,rgba(34,211,238,0.14))] p-4 shadow-[0_24px_60px_rgba(0,0,0,0.35)] sm:rounded-[28px] sm:p-8">
             <p className="text-sm font-extrabold uppercase tracking-[0.12em] text-accent-2">App Details</p>
             <h2 className="mt-1.5 text-xl font-black sm:mt-2 sm:text-2xl tracking-tight sm:text-3xl">SoundMind AI at a glance</h2>
             <div className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3.5 sm:mt-6 sm:gap-x-8 sm:gap-y-5 lg:grid-cols-4">
