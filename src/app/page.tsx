@@ -56,9 +56,9 @@ const FEATURES = [
 
 function Logo() {
   return (
-    <a href="#" className="flex items-center gap-2 text-lg sm:gap-2.5 sm:text-xl font-extrabold tracking-tight">
-      <Image src="https://res.cloudinary.com/duo55lhwh/image/upload/v1798357698/soundmind-site-2026/mgca4t7njgq0mhis55do.webp" alt="SoundMind AI logo" width={44} height={44} className="logo-glow h-9 w-9 rounded-[11px] sm:h-11 sm:w-11 sm:rounded-[13px] shadow-[0_8px_28px_rgba(0,140,255,0.5)]" priority />
-      <span>Sound<span className="bg-gradient-to-r from-accent-2 to-cyan-glow bg-clip-text text-transparent">Mind</span> AI</span>
+    <a href="#" className="brand-font flex items-center gap-2.5 text-[1.45rem] leading-none sm:gap-3 sm:text-[1.85rem] font-extrabold tracking-[-0.03em]">
+      <Image src="https://res.cloudinary.com/duo55lhwh/image/upload/v1798357698/soundmind-site-2026/mgca4t7njgq0mhis55do.webp" alt="SoundMind AI logo" width={52} height={52} className="logo-glow h-11 w-11 rounded-[13px] sm:h-[52px] sm:w-[52px] sm:rounded-[15px] shadow-[0_8px_28px_rgba(0,140,255,0.5)]" priority />
+      <span>Sound<span className="bg-gradient-to-r from-accent-2 via-[#C084FC] to-cyan-glow bg-clip-text text-transparent">Mind</span> <span className="bg-gradient-to-br from-accent to-[#8B5CF6] bg-clip-text text-transparent">AI</span></span>
     </a>
   );
 }
@@ -92,8 +92,12 @@ export default function Home() {
             <p className="max-w-[520px] text-[0.82rem] leading-5 sm:text-lg sm:leading-normal text-muted">
               SoundMind AI learns what you love and builds your feed around it — the latest Bollywood and Pakistani trending mix, endless online streaming, a smart queue that never repeats itself, and your offline library, all in one beautiful player.
             </p>
-            <div className="mt-4 flex flex-wrap gap-2 sm:mt-8 sm:gap-3.5">
-              <a href="#download" className={btn}><Download className="h-5 w-5" /> Download the App</a>
+            <div className="mt-5 flex flex-wrap items-center gap-2.5 sm:mt-8 sm:gap-3.5">
+              <span className="glow-wrap">
+                <a href="#download" className="brand-font inline-flex items-center gap-2.5 rounded-full bg-gradient-to-br from-accent via-[#7C3AED] to-[#8B5CF6] px-7 py-4 text-base font-extrabold text-white sm:px-10 sm:py-[1.15rem] sm:text-xl">
+                  <Download className="h-6 w-6 sm:h-7 sm:w-7" /> Download the App
+                </a>
+              </span>
               <a href="#features" className={btnGhost}>Explore Features</a>
             </div>
             <p className="mt-4 text-sm text-muted">Android APK · Free to use · No account needed</p>
@@ -183,8 +187,10 @@ export default function Home() {
             <p className="mx-auto mb-5 mt-1.5 max-w-[520px] text-sm leading-6 text-muted sm:mb-6 sm:text-[0.95rem]">
               Download the Android APK and start listening in under a minute. The download link is being prepared for the first public release — check back here soon.
             </p>
-            <span aria-disabled="true" className="inline-flex cursor-default items-center gap-2.5 rounded-full bg-gradient-to-br from-accent to-[#8B5CF6] px-8 py-4 text-base font-extrabold text-white opacity-90 shadow-[0_14px_38px_rgba(109,93,252,0.5)] sm:px-12 sm:py-5 sm:text-xl">
-              <Download className="h-6 w-6 sm:h-7 sm:w-7" /> Download APK — Coming Soon
+            <span className="glow-wrap">
+              <span aria-disabled="true" className="brand-font inline-flex cursor-default items-center gap-3 rounded-full bg-gradient-to-br from-accent via-[#7C3AED] to-[#8B5CF6] px-9 py-5 text-lg font-extrabold text-white sm:px-14 sm:py-6 sm:text-2xl">
+                <Download className="h-7 w-7 sm:h-8 sm:w-8" /> Download APK — Coming Soon
+              </span>
             </span>
             <div className="mt-4 flex flex-wrap justify-center gap-2 sm:mt-5 sm:gap-3">
               {["Android", "Online + Offline", "Free", "No account needed"].map((m) => (

@@ -34,3 +34,13 @@ body { background: var(--color-ink); color: var(--color-mist); font-family: var(
 .note-float{animation:noteFloat 9s linear infinite}
 .logo-glow{animation:glowPulse 3s ease-in-out infinite}
 @media (prefers-reduced-motion: reduce){.orb,.orb2,.wave-bar,.note-float,.logo-glow{animation:none}}
+
+.brand-font{font-family:var(--font-display),var(--font-sans);text-shadow:0 0 24px rgba(167,139,250,.45)}
+
+/* Download button: light travelling around its edges */
+@property --glow-angle{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes glowSpin{to{--glow-angle:360deg}}
+@keyframes glowPulseBtn{0%,100%{box-shadow:0 0 22px rgba(109,93,252,.75),0 0 48px rgba(0,210,255,.35),0 14px 38px rgba(109,93,252,.5)}50%{box-shadow:0 0 34px rgba(236,72,153,.8),0 0 70px rgba(109,93,252,.55),0 14px 38px rgba(109,93,252,.5)}}
+.glow-wrap{position:relative;display:inline-flex;border-radius:9999px;padding:2.5px;background:conic-gradient(from var(--glow-angle),rgba(0,210,255,0) 0deg,#00d2ff 55deg,#a78bfa 115deg,rgba(167,139,250,0) 175deg,#ec4899 235deg,#f0abfc 285deg,rgba(236,72,153,0) 340deg);animation:glowSpin 2.8s linear infinite,glowPulseBtn 2.8s ease-in-out infinite;transition:transform .25s ease}
+.glow-wrap:hover{transform:translateY(-2px) scale(1.02)}
+@media (prefers-reduced-motion: reduce){.glow-wrap{animation:none}}
