@@ -157,34 +157,24 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="app" className="py-8 sm:py-14">
-          <p className="text-center text-sm font-extrabold uppercase tracking-[0.12em] text-accent-2">Inside the App</p>
-          <h2 className="my-2 text-center text-[clamp(1.55rem,7vw,2.8rem)] sm:my-3 font-black tracking-tight">
-            Dark, calm, and made
-            <br />
-            for late-night listening
+        <section id="app" className="pb-6 pt-2 sm:pb-10 sm:pt-4">
+          <h2 className="mb-4 text-center text-[clamp(2.1rem,9vw,3.6rem)] font-black italic leading-none tracking-tighter sm:mb-7">
+            Inside <span className="bg-gradient-to-r from-accent-2 via-[#C084FC] to-cyan-glow bg-clip-text text-transparent">the App</span>
           </h2>
-          <p className="mx-auto mb-6 max-w-[620px] text-center text-sm leading-6 text-muted sm:mb-11 sm:text-base">
-            A deep purple interface with a floating mini player, clean list rows and artwork everywhere — premium on every screen size.
-          </p>
-          <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
+          <div className="grid grid-cols-4 gap-2 sm:gap-4">
             {[
-              { title: "For You", text: "A personalised home feed that learns your category and taste — one song never floods it.", img: "https://res.cloudinary.com/duo55lhwh/image/upload/v1798357697/soundmind-site-2026/q64tmv5xcs7nmtoqkyb7.webp", alt: "SoundMind AI For You home feed" },
-              { title: "Online & Mixes", text: "Trending plus 50+ song radio mixes, tuned to your genres.", img: "https://res.cloudinary.com/duo55lhwh/image/upload/v1798357701/soundmind-site-2026/kwrdfgpyi7bgv4t4wvwu.webp", alt: "SoundMind AI Online tab with curated mixes" },
-              { title: "Player", text: "A studio-style player with synced lyrics, sleep timer and smart queue.", img: "https://res.cloudinary.com/duo55lhwh/image/upload/v1798357702/soundmind-site-2026/of9tcbhny8sc90o6fwlf.webp", alt: "SoundMind AI player screen" },
-              { title: "Offline", text: "Your own library, scanned silently and ready without internet.", img: "https://res.cloudinary.com/duo55lhwh/image/upload/v1798357699/soundmind-site-2026/dy3txxn33tajmsgc0vf8.webp", alt: "SoundMind AI Offline tab" },
-              { title: "Search", text: "Find your sound — online or local, with endless scrolling results.", img: "https://res.cloudinary.com/duo55lhwh/image/upload/v1798357704/soundmind-site-2026/t9zeqd3ti4vup4erntss.webp", alt: "SoundMind AI search screen" },
-              { title: "Library", text: "All your songs in one deep-glass collection, shuffle everything.", img: "https://res.cloudinary.com/duo55lhwh/image/upload/v1798357698/soundmind-site-2026/lsex8r7iw0jru1d6uvze.webp", alt: "SoundMind AI library" },
-              { title: "Smart Playlists", text: "Recently played, most played, favorites and more — automatic.", img: "https://res.cloudinary.com/duo55lhwh/image/upload/v1798357703/soundmind-site-2026/nv8ldbcqu8tl3lygn5xm.webp", alt: "SoundMind AI smart playlists" },
-              { title: "One-Page Setup", text: "Name, theme and genres on a single premium onboarding page.", img: "https://res.cloudinary.com/duo55lhwh/image/upload/v1798357700/soundmind-site-2026/qehljnmaej4ikleka9fd.webp", alt: "SoundMind AI onboarding" },
+              { img: "https://res.cloudinary.com/duo55lhwh/image/upload/v1798357697/soundmind-site-2026/q64tmv5xcs7nmtoqkyb7.webp", alt: "SoundMind AI For You home feed" },
+              { img: "https://res.cloudinary.com/duo55lhwh/image/upload/v1798357701/soundmind-site-2026/kwrdfgpyi7bgv4t4wvwu.webp", alt: "SoundMind AI Online tab with curated mixes" },
+              { img: "https://res.cloudinary.com/duo55lhwh/image/upload/v1798357702/soundmind-site-2026/of9tcbhny8sc90o6fwlf.webp", alt: "SoundMind AI player screen" },
+              { img: "https://res.cloudinary.com/duo55lhwh/image/upload/v1798357699/soundmind-site-2026/dy3txxn33tajmsgc0vf8.webp", alt: "SoundMind AI Offline tab" },
+              { img: "https://res.cloudinary.com/duo55lhwh/image/upload/v1798357704/soundmind-site-2026/t9zeqd3ti4vup4erntss.webp", alt: "SoundMind AI search screen" },
+              { img: "https://res.cloudinary.com/duo55lhwh/image/upload/v1798357698/soundmind-site-2026/lsex8r7iw0jru1d6uvze.webp", alt: "SoundMind AI library" },
+              { img: "https://res.cloudinary.com/duo55lhwh/image/upload/v1798357703/soundmind-site-2026/nv8ldbcqu8tl3lygn5xm.webp", alt: "SoundMind AI smart playlists" },
+              { img: "https://res.cloudinary.com/duo55lhwh/image/upload/v1798357700/soundmind-site-2026/qehljnmaej4ikleka9fd.webp", alt: "SoundMind AI onboarding" },
             ].map((shot) => (
-              <article key={shot.title} className="group rounded-[18px] border border-accent-2/15 bg-white/[0.03] p-3 sm:rounded-[24px] sm:p-5 backdrop-blur transition hover:-translate-y-1.5 hover:border-accent-2/45">
-                <div className="mx-auto w-full max-w-[230px] overflow-hidden rounded-[16px] sm:rounded-[24px] border border-white/12 bg-black shadow-[0_24px_55px_rgba(0,0,0,0.55)] transition duration-500 group-hover:scale-[1.03]">
-                  <Image src={shot.img} alt={shot.alt} width={540} height={1174} className="h-auto w-full" />
-                </div>
-                <h3 className="mb-1 mt-3 text-center text-[0.95rem] sm:mb-1.5 sm:mt-5 sm:text-lg font-bold">{shot.title}</h3>
-                <p className="text-center text-xs leading-5 text-muted sm:text-sm">{shot.text}</p>
-              </article>
+              <div key={shot.img} className="group mx-auto w-full max-w-[170px] overflow-hidden rounded-[14px] border border-white/12 bg-black shadow-[0_16px_40px_rgba(0,0,0,0.5)] transition duration-500 hover:-translate-y-1 sm:rounded-[20px]">
+                <Image src={shot.img} alt={shot.alt} width={540} height={1174} className="h-auto w-full transition duration-500 group-hover:scale-[1.03]" />
+              </div>
             ))}
           </div>
         </section>
