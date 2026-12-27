@@ -14,6 +14,8 @@ export default function MusicBackground() {
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 overflow-hidden">
       <div className="absolute inset-0 bg-[linear-gradient(160deg,#0B0620_0%,#120A33_38%,#060913_72%,#0A1230_100%)]" />
+      {/* Real app background artwork, kept faint so text stays readable */}
+      <div className="absolute inset-y-0 right-0 w-[min(620px,90vw)] bg-cover bg-center opacity-[0.16] [mask-image:linear-gradient(to_left,black,transparent)]" style={{ backgroundImage: "url(https://res.cloudinary.com/duo55lhwh/image/upload/v1798357696/soundmind-site-2026/ly4dzsbflcgfeayk57ok.webp)" }} />
       <div className="orb absolute -top-32 right-[-8%] h-[520px] w-[520px] rounded-full bg-accent/35 blur-[110px]" />
       <div className="orb2 absolute left-[-10%] top-[28%] h-[460px] w-[460px] rounded-full bg-cyan-glow/20 blur-[120px]" />
       <div className="orb absolute bottom-[-18%] left-[38%] h-[480px] w-[480px] rounded-full bg-[#E85D75]/15 blur-[130px]" style={{ animationDelay: "4s" }} />
