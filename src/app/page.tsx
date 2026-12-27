@@ -15,7 +15,7 @@ function Logo() {
   return (
     <a href="#" className="flex items-center gap-2.5 text-xl font-extrabold tracking-tight">
       <Image src="https://res.cloudinary.com/duo55lhwh/image/upload/v1798357698/soundmind-site-2026/mgca4t7njgq0mhis55do.webp" alt="SoundMind AI logo" width={44} height={44} className="logo-glow h-11 w-11 rounded-[13px] shadow-[0_8px_28px_rgba(0,140,255,0.5)]" priority />
-      Sound<span className="bg-gradient-to-r from-accent-2 to-cyan-glow bg-clip-text text-transparent">Mind</span>&nbsp;AI
+      <span>Sound<span className="bg-gradient-to-r from-accent-2 to-cyan-glow bg-clip-text text-transparent">Mind</span> AI</span>
     </a>
   );
 }
