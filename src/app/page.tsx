@@ -78,11 +78,6 @@ export default function Home() {
             <div className="relative overflow-hidden rounded-[42px] border border-white/15 bg-black shadow-[0_40px_90px_rgba(0,0,0,0.65)]">
               <Image src="https://res.cloudinary.com/duo55lhwh/image/upload/v1798357701/soundmind-site-2026/kwrdfgpyi7bgv4t4wvwu.webp" alt="SoundMind AI app — Online tab with trending and curated mixes" width={540} height={1174} className="h-auto w-full" priority />
             </div>
-            <div className="absolute -left-4 bottom-16 flex items-center gap-2.5 rounded-2xl border border-white/10 bg-[#14102B]/90 py-2 pl-2 pr-4 shadow-xl backdrop-blur">
-              <Image src="https://res.cloudinary.com/duo55lhwh/image/upload/v1798357698/soundmind-site-2026/mgca4t7njgq0mhis55do.webp" alt="" width={36} height={36} className="h-9 w-9 rounded-[10px]" />
-              <span className="text-left text-xs leading-tight"><b className="block text-sm">Now Playing</b>Studio Sessions</span>
-              <span className="ml-1 flex items-end gap-[3px]" aria-hidden>{[10,18,13,7].map((h,i)=>(<i key={i} className="eq-bar block w-[3px] rounded bg-cyan-glow" style={{height:h,animationDelay:`${i*0.15}s`}} />))}</span>
-            </div>
           </div>
         </header>
 
