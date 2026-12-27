@@ -1,6 +1,7 @@
 import { ArrowRight, Download, FolderOpen, Headphones, Infinity as InfinityIcon, ListMusic, Search, Sparkles } from "lucide-react";
 import Image from "next/image";
 import MusicBackground from "@/components/MusicBackground";
+import ScreenshotGallery from "@/components/ScreenshotGallery";
 
 const FEATURES = [
   {
@@ -161,8 +162,8 @@ export default function Home() {
           <h2 className="mb-4 text-center text-[clamp(2.1rem,9vw,3.6rem)] font-black italic leading-none tracking-tighter sm:mb-7">
             Inside <span className="bg-gradient-to-r from-accent-2 via-[#C084FC] to-cyan-glow bg-clip-text text-transparent">the App</span>
           </h2>
-          <div className="grid grid-cols-4 gap-2 sm:gap-4">
-            {[
+          <ScreenshotGallery
+            shots={[
               { img: "https://res.cloudinary.com/duo55lhwh/image/upload/v1798357697/soundmind-site-2026/q64tmv5xcs7nmtoqkyb7.webp", alt: "SoundMind AI For You home feed" },
               { img: "https://res.cloudinary.com/duo55lhwh/image/upload/v1798357701/soundmind-site-2026/kwrdfgpyi7bgv4t4wvwu.webp", alt: "SoundMind AI Online tab with curated mixes" },
               { img: "https://res.cloudinary.com/duo55lhwh/image/upload/v1798357702/soundmind-site-2026/of9tcbhny8sc90o6fwlf.webp", alt: "SoundMind AI player screen" },
@@ -171,25 +172,21 @@ export default function Home() {
               { img: "https://res.cloudinary.com/duo55lhwh/image/upload/v1798357698/soundmind-site-2026/lsex8r7iw0jru1d6uvze.webp", alt: "SoundMind AI library" },
               { img: "https://res.cloudinary.com/duo55lhwh/image/upload/v1798357703/soundmind-site-2026/nv8ldbcqu8tl3lygn5xm.webp", alt: "SoundMind AI smart playlists" },
               { img: "https://res.cloudinary.com/duo55lhwh/image/upload/v1798357700/soundmind-site-2026/qehljnmaej4ikleka9fd.webp", alt: "SoundMind AI onboarding" },
-            ].map((shot) => (
-              <div key={shot.img} className="group mx-auto w-full max-w-[170px] overflow-hidden rounded-[14px] border border-white/12 bg-black shadow-[0_16px_40px_rgba(0,0,0,0.5)] transition duration-500 hover:-translate-y-1 sm:rounded-[20px]">
-                <Image src={shot.img} alt={shot.alt} width={540} height={1174} className="h-auto w-full transition duration-500 group-hover:scale-[1.03]" />
-              </div>
-            ))}
-          </div>
+            ]}
+          />
         </section>
 
-        <section id="download" className="py-8 sm:py-14">
-          <div className="relative overflow-hidden rounded-[24px] border border-accent-2/35 bg-gradient-to-br from-accent/[0.22] to-cyan-glow/[0.08] px-4 py-8 sm:rounded-[34px] sm:px-6 sm:py-14 text-center">
-            <Image src="https://res.cloudinary.com/duo55lhwh/image/upload/v1798357698/soundmind-site-2026/mgca4t7njgq0mhis55do.webp" alt="SoundMind AI logo" width={84} height={84} className="logo-glow mx-auto mb-4 h-16 w-16 rounded-[18px] sm:mb-5 sm:h-[84px] sm:w-[84px] sm:rounded-[24px] shadow-[0_18px_45px_rgba(0,140,255,0.45)]" />
-            <h2 className="text-[clamp(1.9rem,4.4vw,2.8rem)] font-black tracking-tight">Get SoundMind AI</h2>
-            <p className="mx-auto mb-6 mt-2 max-w-[560px] text-sm leading-6 text-muted sm:mb-8 sm:mt-3 sm:text-base">
+        <section id="download" className="py-5 sm:py-8">
+          <div className="relative overflow-hidden mx-auto max-w-[760px] rounded-[22px] border border-accent-2/35 bg-gradient-to-br from-accent/[0.22] to-cyan-glow/[0.08] px-4 py-6 sm:rounded-[28px] sm:px-6 sm:py-9 text-center">
+            <Image src="https://res.cloudinary.com/duo55lhwh/image/upload/v1798357698/soundmind-site-2026/mgca4t7njgq0mhis55do.webp" alt="SoundMind AI logo" width={84} height={84} className="logo-glow mx-auto mb-3 h-12 w-12 rounded-[14px] sm:mb-4 sm:h-16 sm:w-16 sm:rounded-[18px] shadow-[0_18px_45px_rgba(0,140,255,0.45)]" />
+            <h2 className="text-[clamp(1.6rem,4vw,2.2rem)] font-black tracking-tight">Get SoundMind AI</h2>
+            <p className="mx-auto mb-5 mt-1.5 max-w-[520px] text-sm leading-6 text-muted sm:mb-6 sm:text-[0.95rem]">
               Download the Android APK and start listening in under a minute. The download link is being prepared for the first public release — check back here soon.
             </p>
-            <span aria-disabled="true" className={`${btn} cursor-default opacity-90`}>
-              <Download className="h-5 w-5" /> Download APK — Coming Soon
+            <span aria-disabled="true" className="inline-flex cursor-default items-center gap-2.5 rounded-full bg-gradient-to-br from-accent to-[#8B5CF6] px-8 py-4 text-base font-extrabold text-white opacity-90 shadow-[0_14px_38px_rgba(109,93,252,0.5)] sm:px-12 sm:py-5 sm:text-xl">
+              <Download className="h-6 w-6 sm:h-7 sm:w-7" /> Download APK — Coming Soon
             </span>
-            <div className="mt-5 flex flex-wrap justify-center gap-2 sm:mt-6 sm:gap-3">
+            <div className="mt-4 flex flex-wrap justify-center gap-2 sm:mt-5 sm:gap-3">
               {["Android", "Online + Offline", "Free", "No account needed"].map((m) => (
                 <span key={m} className="rounded-full border border-accent-2/15 bg-black/30 px-3 py-1.5 text-xs text-muted sm:px-4 sm:py-2 sm:text-sm">{m}</span>
               ))}
