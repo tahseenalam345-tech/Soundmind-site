@@ -2,6 +2,7 @@ import { ArrowRight, Download, FolderOpen, Headphones, Infinity as InfinityIcon,
 import Image from "next/image";
 import MusicBackground from "@/components/MusicBackground";
 import ScreenshotGallery from "@/components/ScreenshotGallery";
+import DownloadApkButton from "@/components/DownloadApkButton";
 
 const FEATURES = [
   {
@@ -192,11 +193,7 @@ export default function Home() {
             <p className="mx-auto mb-5 mt-1.5 max-w-[520px] text-sm leading-6 text-muted sm:mb-6 sm:text-[0.95rem]">
               Download the Android APK and start listening in under a minute — free, no account needed.
             </p>
-            <span className="glow-wrap">
-              <a href={APK_URL} download className="brand-font inline-flex items-center gap-3 rounded-full bg-gradient-to-br from-accent via-[#7C3AED] to-[#8B5CF6] px-9 py-5 text-lg font-extrabold text-white transition hover:-translate-y-0.5 sm:px-14 sm:py-6 sm:text-2xl">
-                <Download className="h-7 w-7 sm:h-8 sm:w-8" /> Download APK
-              </a>
-            </span>
+            <DownloadApkButton href={APK_URL} whatsappUrl={WHATSAPP_URL} />
             <div className="mt-4 flex flex-wrap justify-center gap-2 sm:mt-5 sm:gap-3">
               {["Android", "Online + Offline", "Free", "No account needed"].map((m) => (
                 <span key={m} className="rounded-full border border-accent-2/15 bg-black/30 px-3 py-1.5 text-xs text-muted sm:px-4 sm:py-2 sm:text-sm">{m}</span>
