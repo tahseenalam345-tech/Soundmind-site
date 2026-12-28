@@ -65,7 +65,7 @@ function Logo() {
 }
 
 const APK_URL =
-  "https://drive.usercontent.google.com/download?id=1bnLkv8hR-rmW8wHjEhy8LDU9Z792JqSN&export=download&confirm=t";
+  "https://github.com/KoDrift-Dev/SoundMind-Ai/releases/download/v1.0.0/SoundMind.apk";
 const WHATSAPP_URL =
   "https://wa.me/923261688628?text=Assalamualaikum%2C%20I%20have%20an%20issue%20with%20SoundMind%20AI%3A";
 
