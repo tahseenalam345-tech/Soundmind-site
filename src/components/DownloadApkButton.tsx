@@ -19,7 +19,7 @@ export default function DownloadApkButton({
     const timer = setInterval(() => {
       const elapsed = Date.now() - started;
       // Animated indicator only — the real download runs in the browser.
-      setProgress(Math.min(96, Math.round((elapsed / 9000) * 100)));
+      setProgress(Math.min(100, Math.round((elapsed / 9000) * 100)));
     }, 120);
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false);
@@ -69,19 +69,30 @@ export default function DownloadApkButton({
             </button>
 
             <div className="relative mx-auto mb-4 h-20 w-20">
-              <span className="absolute inset-0 animate-ping rounded-full bg-accent/25" />
-              <span className="absolute inset-0 animate-spin rounded-full border-[3px] border-accent-2/20 border-t-cyan-glow [animation-duration:1.1s]" />
+              {progress < 100 && (
+                <>
+                  <span className="absolute inset-0 animate-ping rounded-full bg-accent/25" />
+                  <span className="absolute inset-0 animate-spin rounded-full border-[3px] border-accent-2/20 border-t-cyan-glow [animation-duration:1.1s]" />
+                </>
+              )}
               <span className="absolute inset-[10px] flex items-center justify-center rounded-full bg-gradient-to-br from-accent to-[#8B5CF6] shadow-[0_12px_30px_rgba(109,93,252,0.55)]">
-                <Download className="h-8 w-8 animate-bounce text-white [animation-duration:1.2s]" />
+                {progress >= 100 ? (
+                  <CheckCircle2 className="h-9 w-9 text-white" />
+                ) : (
+                  <Download className="h-8 w-8 animate-bounce text-white [animation-duration:1.2s]" />
+                )}
               </span>
             </div>
 
             <h3 className="text-xl font-black tracking-tight text-mist">
-              Downloading SoundMind AI…
+              {progress >= 100
+                ? "Download complete!"
+                : "Downloading SoundMind AI…"}
             </h3>
             <p className="mt-1.5 text-sm leading-6 text-muted">
-              Your download has started. Please wait — do not close this page
-              until the file is saved on your phone.
+              {progress >= 100
+                ? "Check your downloaded file to install SoundMind AI and enjoy your music."
+                : "Your download has started. Please wait — do not close this page until the file is saved on your phone."}
             </p>
 
             <div className="mt-5 h-2.5 overflow-hidden rounded-full bg-white/[0.08]">
