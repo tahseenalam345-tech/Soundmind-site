@@ -63,6 +63,11 @@ function Logo() {
   );
 }
 
+const APK_URL =
+  "https://drive.google.com/file/d/1bnLkv8hR-rmW8wHjEhy8LDU9Z792JqSN/view?usp=drive_link";
+const WHATSAPP_URL =
+  "https://wa.me/923261688628?text=Assalamualaikum%2C%20I%20have%20an%20issue%20with%20SoundMind%20AI%3A";
+
 const btn =
   "inline-flex items-center gap-2 rounded-full bg-gradient-to-br from-accent to-[#8B5CF6] px-4 py-2.5 text-sm font-bold sm:px-6 sm:py-3 sm:text-base text-white shadow-[0_10px_30px_rgba(109,93,252,0.45)] transition hover:-translate-y-0.5 hover:shadow-[0_16px_38px_rgba(109,93,252,0.55)]";
 const btnGhost =
@@ -119,7 +124,7 @@ export default function Home() {
                 ["Version", "1.0.0"],
                 ["Platform", "Android"],
                 ["Compatibility", "Android 7.0 and above"],
-                ["App Size", "Under 45 MB"],
+                ["App Size", "29 MB"],
                 ["Price", "Free to use"],
                 ["Account", "No account needed"],
                 ["Internet", "Online streaming + offline library"],
@@ -185,18 +190,24 @@ export default function Home() {
             <Image src="https://res.cloudinary.com/duo55lhwh/image/upload/v1798357698/soundmind-site-2026/mgca4t7njgq0mhis55do.webp" alt="SoundMind AI logo" width={84} height={84} className="logo-glow mx-auto mb-3 h-12 w-12 rounded-[14px] sm:mb-4 sm:h-16 sm:w-16 sm:rounded-[18px] shadow-[0_18px_45px_rgba(0,140,255,0.45)]" />
             <h2 className="text-[clamp(1.6rem,4vw,2.2rem)] font-black tracking-tight">Get SoundMind AI</h2>
             <p className="mx-auto mb-5 mt-1.5 max-w-[520px] text-sm leading-6 text-muted sm:mb-6 sm:text-[0.95rem]">
-              Download the Android APK and start listening in under a minute. The download link is being prepared for the first public release — check back here soon.
+              Download the Android APK and start listening in under a minute — free, no account needed.
             </p>
             <span className="glow-wrap">
-              <span aria-disabled="true" className="brand-font inline-flex cursor-default items-center gap-3 rounded-full bg-gradient-to-br from-accent via-[#7C3AED] to-[#8B5CF6] px-9 py-5 text-lg font-extrabold text-white sm:px-14 sm:py-6 sm:text-2xl">
-                <Download className="h-7 w-7 sm:h-8 sm:w-8" /> Download APK — Coming Soon
-              </span>
+              <a href={APK_URL} target="_blank" rel="noopener noreferrer" className="brand-font inline-flex items-center gap-3 rounded-full bg-gradient-to-br from-accent via-[#7C3AED] to-[#8B5CF6] px-9 py-5 text-lg font-extrabold text-white transition hover:-translate-y-0.5 sm:px-14 sm:py-6 sm:text-2xl">
+                <Download className="h-7 w-7 sm:h-8 sm:w-8" /> Download APK
+              </a>
             </span>
             <div className="mt-4 flex flex-wrap justify-center gap-2 sm:mt-5 sm:gap-3">
               {["Android", "Online + Offline", "Free", "No account needed"].map((m) => (
                 <span key={m} className="rounded-full border border-accent-2/15 bg-black/30 px-3 py-1.5 text-xs text-muted sm:px-4 sm:py-2 sm:text-sm">{m}</span>
               ))}
             </div>
+            <p className="mx-auto mt-4 max-w-[520px] text-xs leading-5 text-muted sm:text-sm sm:leading-6">
+              This is a testing release, so Android may show an unverified app warning during install. Facing any issue?{" "}
+              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="font-bold text-emerald-300 underline decoration-emerald-300/40 underline-offset-4 transition hover:text-emerald-200">
+                Contact us on WhatsApp
+              </a>
+            </p>
           </div>
         </section>
 
