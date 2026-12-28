@@ -64,7 +64,7 @@ function Logo() {
 }
 
 const APK_URL =
-  "https://drive.google.com/file/d/1bnLkv8hR-rmW8wHjEhy8LDU9Z792JqSN/view?usp=drive_link";
+  "https://drive.usercontent.google.com/download?id=1bnLkv8hR-rmW8wHjEhy8LDU9Z792JqSN&export=download&confirm=t";
 const WHATSAPP_URL =
   "https://wa.me/923261688628?text=Assalamualaikum%2C%20I%20have%20an%20issue%20with%20SoundMind%20AI%3A";
 
@@ -193,7 +193,7 @@ export default function Home() {
               Download the Android APK and start listening in under a minute — free, no account needed.
             </p>
             <span className="glow-wrap">
-              <a href={APK_URL} target="_blank" rel="noopener noreferrer" className="brand-font inline-flex items-center gap-3 rounded-full bg-gradient-to-br from-accent via-[#7C3AED] to-[#8B5CF6] px-9 py-5 text-lg font-extrabold text-white transition hover:-translate-y-0.5 sm:px-14 sm:py-6 sm:text-2xl">
+              <a href={APK_URL} download className="brand-font inline-flex items-center gap-3 rounded-full bg-gradient-to-br from-accent via-[#7C3AED] to-[#8B5CF6] px-9 py-5 text-lg font-extrabold text-white transition hover:-translate-y-0.5 sm:px-14 sm:py-6 sm:text-2xl">
                 <Download className="h-7 w-7 sm:h-8 sm:w-8" /> Download APK
               </a>
             </span>
