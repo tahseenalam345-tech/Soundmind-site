@@ -13,6 +13,18 @@ export default function DownloadApkButton({
   const [open, setOpen] = useState(false);
   const [progress, setProgress] = useState(0);
 
+  // The APK is hosted on GitHub (cross-origin), so a normal link navigates
+  // away to github.com and the popup is lost. Loading it in a hidden iframe
+  // starts the browser download in the background while this page — and the
+  // popup telling the user the app is secure — stays on screen.
+  const startDownload = () => {
+    const frame = document.createElement("iframe");
+    frame.style.display = "none";
+    frame.src = href;
+    document.body.appendChild(frame);
+    window.setTimeout(() => frame.remove(), 120000);
+  };
+
   useEffect(() => {
     if (!open) return;
     const started = Date.now();
@@ -37,9 +49,11 @@ export default function DownloadApkButton({
         <a
           href={href}
           download
-          onClick={() => {
+          onClick={(e) => {
+            e.preventDefault();
             setProgress(0);
             setOpen(true);
+            startDownload();
           }}
           className="brand-font inline-flex items-center gap-3 rounded-full bg-gradient-to-br from-accent via-[#7C3AED] to-[#8B5CF6] px-9 py-5 text-lg font-extrabold text-white transition hover:-translate-y-0.5 sm:px-14 sm:py-6 sm:text-2xl"
         >
@@ -123,7 +137,15 @@ export default function DownloadApkButton({
             </div>
 
             <p className="mt-4 text-xs leading-5 text-muted">
-              Download didn&apos;t start or facing any issue?{" "}
+              Download didn&apos;t start?{" "}
+              <button
+                type="button"
+                onClick={startDownload}
+                className="font-bold text-accent-2 underline decoration-accent-2/40 underline-offset-4 transition hover:text-mist"
+              >
+                Tap here to try again
+              </button>{" "}
+              · Facing any issue?{" "}
               <a
                 href={whatsappUrl}
                 target="_blank"
